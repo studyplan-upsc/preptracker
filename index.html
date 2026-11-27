@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PrepTracker – UPSC + UPPSC Checklist</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#e5e7eb;--ac:#4f46e5;--H:#dc2626;--M:#ea8a0c;--L:#16a34a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1117;--card:#1a1d27;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#2a2f3d;--ac:#818cf8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1117;--card:#1a1d27;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#2a2f3d;--ac:#818cf8}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:10px 0 8px;border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.row{display:flex;align-items:center;gap:8px}.sp{flex:1}
+h1{font-size:18px;margin:0}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--tx);padding:7px 14px;font-weight:600}
+.seg button.on{background:var(--ac);color:#fff}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .25s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:10px 0}
+details details{border:0;border-top:1px solid var(--bd);border-radius:0;margin:0}
+summary{padding:11px 12px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";margin-left:auto;color:var(--mu);transition:transform .2s}
+details[open]>summary::after{transform:rotate(90deg)}
+.nm{font-weight:600;flex:1;min-width:0}.meta{font-size:12px;color:var(--mu)}
+.badge{font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px}
+.bH{background:var(--H)}.bM{background:var(--M)}.bL{background:var(--L)}
+.tag{font-size:11px;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;color:var(--mu)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac);flex:none}
+.top{padding:6px 12px 6px 22px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--bd)}
+.top.d .t{text-decoration:line-through;color:var(--mu)}.t{flex:1}
+.ib{border:1px solid var(--bd);background:none;color:var(--mu);border-radius:8px;padding:3px 8px}
+.pan{padding:6px 12px 10px 22px;border-top:1px dashed var(--bd)}
+textarea,input[type=text],input[type=search]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:4px 11px;font-size:13px}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.add{display:flex;gap:6px;padding:8px 12px 10px 22px;border-top:1px solid var(--bd)}.add button,.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:9px 0;font-size:12px}nav button.on{color:var(--ac);font-weight:700}nav b{display:block;font-size:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:800}
+.wk{display:flex;gap:6px;align-items:flex-end;height:90px}.wk div{flex:1;text-align:center;font-size:11px;color:var(--mu)}.wk i{display:block;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}
+.sb{margin:9px 0}.sb .row{font-size:13px;margin-bottom:3px}
+.note{font-size:12px;color:var(--mu)}
+.steps label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.sel{width:100%;padding:8px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="row"><h1>📚 PrepTracker</h1><span class="sp"></span>
+<div class="seg" id="exseg"><button data-ex="UPSC">UPSC</button><button data-ex="UPPSC">UPPSC</button></div>
+<button class="ib" id="th" aria-label="Dark mode" title="Dark mode">🌓</button></div>
+<div class="row" style="margin-top:8px"><div class="bar sp"><i id="hb"></i></div><b id="hp">0%</b></div>
+</header>
+<main id="main"></main>
+</div>
+<nav><button data-tab="syl"><b>✅</b>Syllabus</button><button data-tab="ca"><b>📰</b>CA</button><button data-tab="dash"><b>📊</b>Progress</button><button data-tab="rev"><b>🔁</b>Revise</button><button data-tab="more"><b>⚙️</b>Profile</button></nav>
+
+<!-- Editable PYQ data: [chapter, priority(H/M/L), times asked in 15 yrs, last asked year, weightage %, [topics]] -->
+<script type="application/json" id="data">
+{"cats":["Polity","Economy","International Relations","Environment","Sci-Tech","Schemes","Reports & Indices","Awards","Sports","UP Current Affairs"],
+"UPSC":[
+{"n":"Polity & Governance","s":"Both","c":[
+["Constitution Making & Features","H",9,2024,20,["Constituent Assembly","Preamble","Salient features","Sources of Constitution","Schedules","Amendment procedure","Basic structure doctrine"]],
+["Fundamental Rights, DPSP & Duties","H",11,2024,25,["Article 12–35","Right to Equality","Right to Freedom (Art 19–22)","Writs","DPSP classification","Fundamental Duties","FR vs DPSP"]],
+["Parliament & Legislative Process","H",10,2023,20,["Lok Sabha & Rajya Sabha","Money vs Financial Bill","Parliamentary committees","Privileges","Budget process","Anti-defection law"]],
+["Executive & Judiciary","M",7,2023,15,["President & Governor","PM & Council of Ministers","Supreme Court jurisdiction","High Courts","PIL & judicial review","Tribunals"]],
+["Federalism & Local Govt","M",6,2022,10,["Centre-State relations","7th Schedule lists","73rd & 74th Amendments","Panchayati Raj","Inter-state Council","Emergency provisions"]],
+["Constitutional Bodies","M",5,2024,10,["Election Commission","UPSC & SPSC","CAG","Finance Commission","Attorney General","NITI Aayog & other non-constitutional bodies"]]]},
+{"n":"Modern History","s":"Both","c":[
+["Advent of Europeans & Consolidation of British Rule","M",4,2021,15,["Carnatic Wars","Battle of Plassey & Buxar","Subsidiary Alliance","Doctrine of Lapse","Land revenue systems"]],
+["1857 Revolt & Socio-Religious Reforms","H",7,2023,25,["Causes & leaders of 1857","Brahmo Samaj","Arya Samaj","Ramakrishna Mission","Aligarh Movement","Women & caste reformers"]],
+["National Movement 1885–1947","H",12,2024,40,["Moderates & Extremists","Swadeshi & Partition of Bengal","Gandhian movements","Revolutionary movement","Cripps, Cabinet Mission","Constitutional developments (Acts 1909–1935)"]],
+["Governor-Generals & Viceroys","L",3,2020,8,["Major reforms","Education policy","Wars & treaties","Important Acts"]]]},
+{"n":"Ancient History","s":"Both","c":[
+["Prehistory & Indus Valley Civilization","M",6,2022,15,["Paleolithic, Mesolithic, Neolithic, Chalcolithic","Harappan sites & town planning","Economy, trade & religion","Decline theories","Iron Age cultures"]],
+["Vedic Age & Mahajanapadas","H",7,2023,20,["Early & Later Vedic society","Vedic literature","16 Mahajanapadas","Rise of Magadha","Persian & Greek invasions"]],
+["Buddhism, Jainism & Other Religious Movements","H",9,2024,20,["Life & teachings of Buddha","Buddhist councils & sects","Mahavira & Jain doctrines","Ajivika & Charvaka","Spread & decline"]],
+["Mauryan & Post-Mauryan Period","H",8,2023,20,["Chandragupta & Chanakya","Ashoka & Dhamma, edicts","Mauryan administration","Shungas, Kanvas, Satavahanas","Kushanas & Indo-Greeks"]],
+["Gupta Age & Post-Gupta Period","H",7,2022,15,["Gupta rulers & administration","Science, literature & art","Harshavardhana","Chinese travellers","Land grants & feudalism"]],
+["Sangam Age & South India","M",4,2021,10,["Sangam literature","Cheras, Cholas, Pandyas","Pallavas & Chalukyas","Rashtrakutas","Temple architecture"]]]},
+{"n":"Medieval History","s":"Both","c":[
+["Early Medieval India & Arab/Turk Invasions","M",4,2021,10,["Rajputs & tripartite struggle","Chola administration","Arab conquest of Sindh","Mahmud of Ghazni & Ghori","Al-Biruni"]],
+["Delhi Sultanate","H",9,2024,25,["Slave, Khalji, Tughlaq, Sayyid, Lodi dynasties","Alauddin Khalji's reforms","Muhammad bin Tughlaq's experiments","Administration & iqta system","Economy & society"]],
+["Mughal Empire","H",10,2023,25,["Babur to Aurangzeb","Sher Shah Suri","Mansabdari & Jagirdari","Akbar's religious policy","Revenue system","Decline of Mughals"]],
+["Bhakti & Sufi Movements","H",8,2024,15,["Bhakti saints","Sufi silsilas","Kabir, Nanak & Sikhism","Impact on society & literature"]],
+["Vijayanagara, Bahmani & Regional Kingdoms","M",6,2022,15,["Vijayanagara administration","Krishnadevaraya","Bahmani & successor states","Marathas & Shivaji","Rajputs, Ahoms & Sikhs"]],
+["Medieval Art, Architecture & Society","M",5,2022,10,["Indo-Islamic architecture","Mughal painting & music","Regional languages & literature","Travellers' accounts","Trade & urbanisation"]]]},
+{"n":"Art & Culture","s":"Both","c":[
+["Architecture: Temple, Indo-Islamic & Buddhist","H",10,2024,22,["Nagara, Dravida, Vesara styles","Stupa, chaitya & vihara","Rock-cut caves (Ajanta, Ellora)","Indo-Islamic & Mughal architecture","Colonial architecture","Harappan art & sculpture"]],
+["Sculpture, Painting & Handicrafts","H",8,2023,18,["Mauryan, Gandhara, Mathura schools","Mural traditions","Mughal, Rajput, Pahari miniatures","Folk & tribal painting (Madhubani, Warli)","Pottery, textiles & handicrafts"]],
+["Performing Arts: Dance, Music & Theatre","H",9,2024,22,["Classical dances (8)","Hindustani & Carnatic music","Folk dances & music","Theatre & puppetry","Sangeet Natak Akademi"]],
+["Literature, Languages & Philosophy","M",7,2022,15,["Vedic & Sanskrit literature","Classical languages","Sangam & Bhakti literature","Six schools of Indian philosophy","Buddhist & Jain texts"]],
+["Religions, Festivals & Cultural Heritage","M",6,2023,13,["Fairs & festivals","UNESCO World Heritage Sites in India","Intangible Cultural Heritage","Martial arts & traditions","Cultural institutions (ASI, ICCR, Lalit Kala)"]]]},
+{"n":"Science & Technology","s":"Both","c":[
+["Space Technology","H",9,2024,20,["ISRO missions (Chandrayaan, Aditya, Gaganyaan)","Launch vehicles (PSLV, GSLV, SSLV)","Satellites & navigation (NavIC)","Space debris & global space programs","Private space sector"]],
+["Biotechnology & Health","H",10,2024,22,["Genetic engineering & GM crops","CRISPR & gene therapy","Stem cells & cloning","Vaccines, antibiotics & AMR","Diseases: viral, bacterial, vector-borne","Biotech policy"]],
+["IT, AI, Computing & Cyber","H",8,2024,20,["AI, ML & generative AI","Quantum computing","Blockchain & cryptocurrency","5G/6G & IoT","Cybersecurity & data protection","Semiconductors"]],
+["Defence & Nuclear Technology","M",7,2023,15,["Missiles (Agni, BrahMos, Prithvi)","DRDO & indigenisation","Nuclear reactors & fuel cycle","Nuclear policy & treaties","Drones & hypersonic tech"]],
+["Energy & Materials","M",6,2023,13,["Renewable energy & green hydrogen","Batteries & EVs","Nanotechnology","Superconductors & new materials","Fusion vs fission"]],
+["Basic Science & IPR","M",6,2022,10,["Physics, chemistry basics in news","Everyday science","Intellectual property rights & patents","Science policy & institutions","Nobel prizes in science"]]]},
+{"n":"International Relations","s":"Both","c":[
+["India & Neighbourhood","H",9,2024,22,["Neighbourhood First policy","India-China relations & border issues","India-Pakistan relations","India-Bangladesh, Nepal, Bhutan","India-Sri Lanka, Maldives, Myanmar","Afghanistan"]],
+["India & Major Powers","H",8,2024,20,["India-USA","India-Russia","India-EU & France","India-Japan & Australia","Indo-Pacific strategy"]],
+["Regional & Global Groupings","H",11,2024,25,["QUAD & I2U2","BRICS & SCO","ASEAN & BIMSTEC","SAARC","G7 & G20","RCEP, IPEF & trade blocs"]],
+["International Organisations & Institutions","H",9,2023,18,["UN & its agencies","UNSC reforms","WTO, IMF, World Bank","AIIB & NDB","ICC & ICJ","Reports & indices by IOs"]],
+["West Asia, Africa & Central Asia","M",6,2023,10,["India-Israel & Palestine","Gulf & I2U2","India-Africa relations","Central Asia & Connect Central Asia","Chabahar & INSTC"]],
+["Diaspora, Policy & Global Issues","M",5,2022,5,["Indian diaspora","Nuclear treaties (NPT, CTBT, NSG)","India's foreign policy doctrines","Bilateral agreements & MoUs","Soft power & Vaccine Maitri"]]]},
+{"n":"Indian Geography","s":"Both","c":[
+["Physiography of India","H",9,2024,18,["Himalayas & their divisions","Northern plains","Peninsular plateau","Coastal plains & islands","Desert & Western/Eastern Ghats","Important peaks, passes & lakes"]],
+["Drainage System & Rivers","H",9,2024,18,["Himalayan vs Peninsular rivers","Ganga, Brahmaputra, Indus systems","Godavari, Krishna, Kaveri","River basin disputes","Tributaries & confluences","Dams & river-linking"]],
+["Climate & Monsoon","H",8,2023,17,["Indian monsoon mechanism","El Nino, La Nina & IOD","Western disturbances","Seasons & rainfall distribution","Climatic regions"]],
+["Soils, Natural Vegetation & Agriculture","H",8,2023,17,["Soil types & distribution","Natural vegetation & forests","Major crops & cropping patterns","Irrigation","Agro-climatic zones"]],
+["Minerals, Industries & Energy","M",7,2023,15,["Mineral distribution","Coal, oil & gas","Iron & steel, textile, sugar industries","Industrial regions & SEZs","Power & renewable resources"]],
+["Transport, Population & Settlements","M",5,2022,10,["Roads, railways, waterways, ports","Census data & demography","Urbanisation","Tribes & languages","Important cities & states"]]]},
+{"n":"World Geography","s":"Both","c":[
+["Geomorphology & Earth Interior","M",6,2022,20,["Earth's interior & structure","Plate tectonics","Earthquakes & volcanoes","Rocks & minerals","Landforms & weathering"]],
+["Climatology & Oceanography","H",8,2024,30,["Atmosphere & pressure belts","Winds & cyclones","Koppen climate classification","Ocean currents, tides & salinity","Marine resources & coral reefs"]],
+["Regional Geography & Map-based Topics","H",9,2024,30,["Continents, countries & capitals","Straits, seas & gulfs","Mountains, deserts & rivers of the world","Places in news","Major resources & industries"]],
+["Human & Economic Geography","L",4,2021,20,["World population & migration","Agriculture & industrial regions","Settlements & urbanisation","Natural hazards & disasters"]]]},
+{"n":"Ethics, Integrity & Aptitude (GS-4)","s":"Mains","c":[
+["Ethics & Human Interface","H",10,2024,18,["Essence, determinants & consequences of ethics","Ethics in private & public relationships","Human values: lessons from leaders & reformers","Role of family, society & education","Dimensions of ethics"]],
+["Attitude, Emotional Intelligence & Aptitude","H",9,2024,17,["Attitude: content, structure, function","Persuasion & social influence","Prejudice & stereotypes","Emotional intelligence & its application","Aptitude & foundational values for civil service"]],
+["Moral Thinkers & Philosophers","H",9,2023,15,["Indian thinkers: Gandhi, Buddha, Kautilya, Vivekananda","Western thinkers: Kant, Aristotle, Mill, Rawls","Virtue, deontology & utilitarianism","Quotes & their application"]],
+["Public/Civil Service Values & Ethics in Governance","H",10,2024,22,["Integrity, impartiality & objectivity","Dedication, empathy & tolerance","Ethical issues in international relations & funding","Corporate governance","Accountability & ethical governance","Laws, rules & conscience as sources of guidance"]],
+["Probity in Governance","H",8,2024,18,["Concept of public service & philosophical basis","Information sharing & transparency, RTI","Codes of ethics & conduct","Citizen's charters","Work culture & quality of service delivery","Corruption & utilisation of public funds","Case studies on ethical dilemmas"]]]},
+{"n":"Internal Security & Disaster Management (GS-3)","s":"Mains","c":[
+["Left Wing Extremism & Insurgency","H",8,2023,20,["Naxalism: causes, spread & red corridor","Government strategy (SAMADHAN, Salwa Judum)","North-East insurgency","J&K militancy & Article 370","Role of tribal rights & development"]],
+["Terrorism & Organised Crime","H",8,2024,20,["Terror financing & money laundering","Cross-border terrorism","UAPA, NIA Act & anti-terror laws","Organised crime & terror nexus","Radicalisation & lone wolf attacks"]],
+["Border Management & Coastal Security","H",7,2023,20,["India's border issues","Border guarding forces (BSF, ITBP, SSB, Assam Rifles)","Coastal security architecture","Island territories","Illegal migration & smuggling"]],
+["Cyber Security & Communication Networks","H",8,2024,20,["Cyber crimes & cyber warfare","IT Act, DPDP Act & data protection","National Cyber Security Policy, CERT-In","Social media & internal security","Dark web & cryptocurrencies"]],
+["Security Forces & Institutions","M",6,2022,10,["CAPFs & their mandates","Intelligence agencies (IB, RAW, NIA)","Police reforms","Defence reforms & theaterisation","Role of the armed forces in aid to civil authority"]],
+["Disaster Management","M",6,2023,10,["Disaster Management Act 2005","NDMA, SDMA & NDRF","Sendai Framework","Floods, earthquakes, cyclones, landslides","Mitigation, preparedness & community role"]]]},
+{"n":"CSAT (Paper II – Qualifying)","s":"Prelims","c":[
+["Reading Comprehension","H",15,2025,35,["Passage-based questions","Inference & central idea","Author's tone & assumptions","Practice with elimination technique"]],
+["Logical Reasoning & Analytical Ability","H",12,2025,20,["Syllogisms","Statements & conclusions","Blood relations & directions","Seating arrangement & puzzles","Coding-decoding","Series & analogies"]],
+["Basic Numeracy & Data Interpretation","H",12,2025,25,["Number system & percentages","Ratio, proportion & averages","Time, speed, distance & work","Profit-loss, interest","Permutation, combination & probability","Tables, bar & pie charts","Data sufficiency"]],
+["Decision Making & Interpersonal Skills","M",7,2022,10,["Situation-based decision questions","Interpersonal & communication skills","Moral & administrative dilemmas"]],
+["General Mental Ability & Geometry","M",6,2023,10,["Geometry & mensuration basics","Venn diagrams","Clocks & calendars","Mental ability puzzles"]]]},
+{"n":"Social Justice & Governance (GS-2)","s":"Mains","c":[
+["Welfare Schemes for Vulnerable Sections","H",9,2024,22,["Schemes for SC/ST/OBC","Women & child welfare schemes","Schemes for elderly, PwD & minorities","Mechanisms, laws & institutions for vulnerable groups","Performance & issues of schemes"]],
+["Health, Education & Human Resources","H",9,2024,22,["Health sector & Ayushman Bharat","National Education Policy 2020","RTE & skill development","Human development issues","Nutrition & malnutrition"]],
+["Poverty, Hunger & Social Sector Issues","H",8,2023,20,["Poverty measurement & MPI","Hunger, food security & NFSA","Unemployment & social security","Urbanisation & slums","Inequality & social exclusion"]],
+["Governance, Transparency & Accountability","H",9,2024,22,["E-governance & Digital India","RTI & citizen's charters","Role of civil services","Good governance & SDGs","Role of NGOs, SHGs & pressure groups"]],
+["Social Empowerment & Social Issues","M",7,2023,14,["Women's empowerment & gender issues","Caste, communalism & regionalism","Population & associated issues","Secularism & globalisation impact","Poverty-development linkages"]]]},
+{"n":"Essay (Paper I)","s":"Mains","c":[
+["Essay Writing Skills & Structure","H",15,2025,30,["Introduction, body & conclusion","Multi-dimensional approach (social, political, economic, ethical)","Quotes, examples & data usage","Flow, coherence & word limit","Time management (2 essays in 3 hours)","Daily answer writing practice"]],
+["Philosophical & Abstract Themes","H",14,2025,25,["Quotes & proverbs","Wisdom, truth, freedom & happiness","Education & values","Philosophical essay frameworks","Past topics practice"]],
+["Social & Economic Themes","H",12,2024,20,["Gender, inequality & social justice","Poverty, development & welfare","Agriculture, industry & economy","Urbanisation & migration","Health & education"]],
+["Political, Governance & International Themes","M",10,2024,15,["Democracy, federalism & governance","Foreign policy & global order","Security & rule of law","Current policy debates"]],
+["Science, Technology & Environment Themes","M",9,2024,10,["AI, technology & society","Climate change & sustainability","Energy & innovation","Ethics of technology"]]]},
+{"n":"Optional: PSIR (Paper I & II)","s":"Mains","o":1,"c":[
+["P1: Political Theory – Concepts & Ideologies","H",12,2024,15,["Liberty, equality, justice, rights","Democracy: theories & debates","Power, authority & legitimacy","Liberalism, Marxism, Socialism, Fascism","Feminism & Gandhism","Behaviouralism & Post-behaviouralism"]],
+["P1: Indian Political Thought","H",11,2024,12,["Dharmashastra, Kautilya, Aggannasutta","Raja Ram Mohan Roy, Vivekananda","Gandhi, Ambedkar, Nehru","Tagore, Savarkar, Iqbal","M.N. Roy & Lohia"]],
+["P1: Indian Nationalism & Constitution","H",10,2023,12,["Indian national movement: strategies","Constituent Assembly debates","Preamble, FR, DPSP","Amendments & basic structure","Judicial activism"]],
+["P1: Indian Government & Politics","H",12,2024,18,["Federalism & Centre-State relations","Parliament, Executive & Judiciary","Party system & electoral reforms","Regionalism & Panchayati Raj","Planning, economic policy & NITI Aayog","Social movements: caste, class, gender, environment"]],
+["P2: Comparative Politics & Political Analysis","H",9,2023,13,["Comparative method & approaches","State theories: Western & post-colonial","Political economy & development","Constitutionalism & party systems","Revolutions & new social movements"]],
+["P2: International Relations – Theory & Concepts","H",10,2024,15,["Realism, Liberalism, Constructivism","Marxist & Feminist IR","National power & security","Cold War, Non-Alignment, NIEO","Nuclear proliferation & arms control"]],
+["P2: India's Foreign Policy","H",10,2024,15,["Determinants & evolution","India & neighbours","India & major powers","Indo-Pacific & global governance","India & UN reforms, WTO, IMF"]],
+["P2: UN, Regional Organisations & Global Issues","M",7,2023,10,["UN: structure, peacekeeping, reforms","EU, ASEAN, AU, SAARC","Globalisation & its critics","Terrorism, human rights & climate","West Asia & Africa"]]]},
+{"n":"Optional: Public Administration (Paper I & II)","s":"Mains","o":1,"c":[
+["P1: Administrative Thought & Theories","H",12,2024,15,["Meaning, scope & evolution of Public Administration","Wilson's vision & New Public Administration","Scientific Management (Taylor) & Classical theory (Fayol, Gulick)","Weber's bureaucracy","Human Relations (Mayo) & Behavioural (Simon, Barnard)","Systems theory, Ecological approach & Riggs' model","Public Choice & New Public Management"]],
+["P1: Organisation & Administrative Behaviour","H",11,2024,15,["Theories of organisation: structure & types","Principles: hierarchy, span of control, unity of command","Centralisation, delegation & coordination","Motivation: Maslow, Herzberg, McGregor","Leadership theories","Communication & decision-making"]],
+["P1: Accountability, Control & Administrative Law","M",8,2023,10,["Legislative, executive & judicial control","Citizen & civil society participation","Administrative law & delegated legislation","Administrative tribunals","Ombudsman & Lokpal"]],
+["P1: Comparative & Development Administration","H",9,2024,15,["Comparative Public Administration & Riggs' models","Development administration & Fred Riggs","Bureaucracy & development","Good governance & e-governance","Globalisation & administration"]],
+["P1: Personnel, Financial Administration & Policy","H",10,2024,15,["Civil service: recruitment, training, promotion","Position classification & Pay","Public policy: formulation, implementation, evaluation","Budgeting: PPBS, Zero-base budgeting","Performance & outcome budget","Techniques: O&M, work study"]],
+["P2: Evolution of Indian Administration & Constitutional Framework","H",9,2024,12,["Kautilya's Arthashastra & Mughal administration","British legacy","Constitutional context & Directive Principles","Public sector & Planning machinery","Cabinet Secretariat & PMO"]],
+["P2: Union & State Government Administration","H",10,2024,15,["Central Secretariat & ministries","Public sector undertakings & regulatory bodies","Centre-State relations","State Secretariat, Chief Secretary & Governor","Planning & NITI Aayog"]],
+["P2: District, Local Government & Public Services","H",9,2023,12,["District Collector & district administration","Panchayati Raj & Urban local bodies","73rd & 74th Amendment","All India services, UPSC & State PSCs","Recruitment & training of civil servants"]],
+["P2: Financial Administration & Governance Issues","M",8,2023,10,["Budget cycle & financial control","CAG & Public Accounts Committee","Administrative reforms (ARC, Second ARC)","Law & order, police administration","Social welfare, RTI & citizens' charters","Disaster & e-governance"]]]},
+{"n":"Optional: History (Paper I & II)","s":"Mains","o":1,"c":[
+["P1: Sources & Prehistory to Early Historic India","H",9,2024,12,["Archaeological, literary & foreign accounts","Pre-history & Proto-history","Indus Civilisation","Megalithic cultures","Aryans & Vedic period","Period of Mahajanapadas"]],
+["P1: Mauryas to Guptas & Post-Gupta India","H",10,2024,14,["Mauryan empire & Ashoka's Dhamma","Post-Mauryan: Shungas, Satavahanas, Kushanas","Sangam age","Gupta state, economy & society","Harsha & early medieval society","Regional states: Pallavas, Chalukyas, Cholas"]],
+["P1: Early Medieval India (750–1200)","M",7,2023,10,["Rajput states & Arab invasion","Agrarian structure & feudalism","Trade, urbanisation & guilds","Cultural developments, art & architecture","Religion & philosophy"]],
+["P1: Delhi Sultanate & Vijayanagara","H",10,2024,14,["Sultanate polity & administration","Agrarian & monetary economy","Iqta & revenue system","Bhakti & Sufi movements","Vijayanagara & Bahmani states","Architecture & literature"]],
+["P1: Mughal Empire & 18th Century","H",10,2024,15,["Establishment & consolidation of Mughal rule","Akbar's polity & Mansab system","Agrarian & trade systems","Jahangir to Aurangzeb","Rise of Marathas, Sikhs","Regional states & decline"]],
+["P2: Advent & Consolidation of British Rule (1757–1857)","H",9,2023,13,["Early European colonialism","Bengal: Plassey, Buxar & revenue systems","Subsidiary alliance & Doctrine of lapse","Colonial economy: drain, deindustrialisation","Administrative structure"]],
+["P2: Socio-Cultural & 1857 Revolt","H",9,2024,13,["Revolt of 1857: causes & impact","Reform movements: Brahmo, Arya, Aligarh","Caste & women's movements","Peasant & tribal movements","Press & education"]],
+["P2: Indian National Movement & Independence","H",12,2024,15,["Moderates & Extremists","Gandhian phase: NCM, CDM, QIM","Revolutionary & Left movements","Communalism & Partition","Constitutional developments","Princely states integration"]],
+["P2: World History (1789–1990s)","H",11,2024,15,["French & American Revolutions","Industrial Revolution & Imperialism","Russian Revolution & Fascism","World Wars & League of Nations","Cold War, decolonisation & NAM","Disintegration of USSR & globalisation"]]]},
+{"n":"Optional: Geography (Paper I & II)","s":"Mains","o":1,"c":[
+["P1: Geomorphology","H",11,2024,12,["Earth's interior & plate tectonics","Isostasy, geosynclines & mountain building","Weathering, mass wasting & erosion cycles","Fluvial, glacial, aeolian, coastal & karst landforms","Denudation chronology (Davis, Penck)","Geomorphic hazards"]],
+["P1: Climatology & Oceanography","H",12,2024,14,["Atmosphere structure & heat budget","Pressure belts, winds & jet streams","Cyclones, monsoon & El Nino","Koppen & Thornthwaite classifications","Ocean relief, currents, tides & salinity","Coral reefs & marine resources"]],
+["P1: Biogeography & Environmental Geography","M",8,2023,10,["Soil formation & soil types","Biomes & ecosystems","Biodiversity & conservation","Environmental problems & sustainable development","Global warming & environmental policies"]],
+["P1: Human Geography – Perspectives & Economic","H",10,2024,13,["Evolution of geographic thought","Determinism, possibilism & neo-determinism","Weber's, Losch's location theories","Von Thunen's model","Agricultural & industrial location","Trade & world economic regions"]],
+["P1: Population, Settlement & Regional Planning","H",10,2024,13,["Population distribution, growth & migration","Demographic transition","Rural & urban settlement patterns","Central place theory (Christaller, Losch)","Growth pole & regional planning","Models: Heartland, Rimland"]],
+["P2: India – Physical Setting & Resources","H",11,2024,14,["Location, structure & relief","Drainage & climate","Soils & natural vegetation","Mineral & power resources","Water resources & irrigation"]],
+["P2: India – Agriculture, Industry & Transport","H",10,2024,13,["Agricultural regions & Green Revolution","Land reforms & food security","Industrial regions & policy","Transport network & foreign trade","Tourism"]],
+["P2: India – Cultural Setting, Settlements & Regional Planning","M",8,2023,12,["Racial, linguistic & tribal groups","Demographic attributes","Rural & urban settlements","Regional planning & development","Inter-state water disputes"]],
+["P2: India – Political Aspects & Contemporary Issues","M",7,2023,9,["Geographical basis of Indian federalism","State reorganisation & border issues","Environmental issues & natural hazards","Globalisation & its impact","Contemporary issues (migration, watershed, urban sprawl)"]]]},
+{"n":"Indian Economy","s":"Both","c":[
+["Basic Concepts & National Income","M",6,2022,12,["GDP, GNP, NNP","Inflation types & measures","Poverty & unemployment","Growth vs development"]],
+["Banking, RBI & Monetary Policy","H",10,2024,25,["RBI functions","Repo, Reverse Repo, CRR, SLR","NPA & IBC","Financial inclusion","Digital payments & UPI","Money market & capital market"]],
+["Budget, Taxation & Fiscal Policy","H",8,2023,20,["Types of deficits","GST","FRBM Act","Subsidies","Public debt"]],
+["Agriculture, Industry & External Sector","M",7,2023,20,["MSP & PDS","Land reforms","Industrial policy","Balance of Payments","WTO & trade","Infrastructure"]]]},
+{"n":"Environment & Ecology","s":"Prelims","c":[
+["Ecology & Biodiversity","H",12,2024,35,["Ecosystem & food chain","Biodiversity hotspots","Protected areas","IUCN Red List","Invasive species","Wildlife Protection Act"]],
+["Climate Change & Conventions","H",9,2024,30,["UNFCCC & COP","Paris Agreement","Kyoto Protocol","Carbon markets","India NDCs","IPCC"]],
+["Pollution & Conservation Laws","M",6,2022,20,["Air & water pollution","Waste management rules","Ramsar & wetlands","EIA","NGT"]]]}
+],
+"UPPSC":[
+{"n":"UP Special (History, Geography, Economy)","s":"Both","c":[
+["UP History & Culture","H",10,2024,30,["Ancient UP (Mahajanapadas)","Medieval UP","1857 in UP","Freedom struggle in UP","Folk art, music & dance","Fairs, festivals & literature"]],
+["UP Geography","H",8,2023,25,["Physical divisions","Rivers","Climate & soils","Forests & wildlife","Minerals & power","Districts & divisions"]],
+["UP Economy & Budget","H",7,2024,25,["UP Budget & Economic Survey","Agriculture & crops","Industries & ODOP","Sugar & textile","Infrastructure (Expressways)","State schemes"]],
+["UP Administration & Governance","M",5,2022,20,["Governor & CM","Vidhan Sabha","High Court Allahabad","Panchayati Raj in UP","UPPSC & other state bodies"]]]},
+{"n":"General Studies – Polity (PCS)","s":"Prelims","c":[
+["Indian Constitution Basics","H",10,2024,30,["Preamble","FR, DPSP, Duties","Amendments","Basic structure"]],
+["Union & State Government","M",7,2023,25,["President, PM, Governor, CM","Parliament & Legislature","Judiciary","Local government"]]]},
+{"n":"Ancient & Medieval History (PCS)","s":"Prelims","c":[
+["Indus Valley & Vedic Period","M",6,2023,15,["Harappan sites","Vedic society & literature","Mahajanapadas"]],
+["Buddhism, Jainism, Mauryas & Guptas","H",9,2024,35,["Buddhism & Jainism","Ashoka & Mauryan administration","Kushanas & Satavahanas","Gupta age & Harsha"]],
+["Delhi Sultanate & Mughals","H",9,2024,35,["Sultanate dynasties & reforms","Babur to Aurangzeb","Sher Shah & Akbar","Mansabdari & revenue"]],
+["Bhakti-Sufi & Regional Kingdoms","M",6,2022,15,["Bhakti & Sufi saints","Vijayanagara & Bahmani","Marathas","Medieval art & architecture"]]]},
+{"n":"Art & Culture (PCS)","s":"Prelims","c":[
+["Architecture & Sculpture","H",8,2024,35,["Temple styles","Buddhist architecture","Indo-Islamic architecture","Gandhara & Mathura schools"]],
+["Dance, Music & Painting","H",8,2023,35,["Classical dances","Hindustani & Carnatic music","Folk art & painting","Theatre & puppetry"]],
+["Festivals, Heritage & Literature","M",6,2022,30,["Fairs & festivals","UNESCO heritage sites","Classical languages & literature","Awards & institutions"]]]},
+{"n":"Science & Technology (PCS)","s":"Prelims","c":[
+["Space & Defence Technology","H",8,2024,35,["ISRO missions & satellites","Launch vehicles","Missiles & DRDO","Nuclear programme"]],
+["Biology, Health & Biotech","H",8,2023,35,["Human body & nutrition","Diseases & vaccines","GM crops & biotech","Health schemes"]],
+["IT, Energy & Everyday Science","M",6,2023,30,["Computers, AI & internet","Renewable energy","Physics & chemistry basics","Science institutions & awards"]]]},
+{"n":"International Relations (PCS)","s":"Prelims","c":[
+["India & Neighbours","M",6,2023,40,["India-China & Pakistan","Nepal, Bhutan, Bangladesh","Sri Lanka & Maldives","Border disputes"]],
+["International Organisations & Groupings","H",8,2024,60,["UN & agencies","BRICS, SCO, G20, QUAD","SAARC, ASEAN, BIMSTEC","IMF, World Bank, WTO","Headquarters & heads of organisations"]]]},
+{"n":"Geography (PCS)","s":"Prelims","c":[
+["Physical Geography of India","H",9,2024,40,["Himalayas, plains & plateau","Rivers & drainage","Climate & monsoon","Soils & vegetation"]],
+["Economic Geography & Resources","M",7,2023,30,["Agriculture & crops","Minerals & power","Industries","Transport & census"]],
+["World Geography","M",6,2023,30,["Earth & plate tectonics","Atmosphere & oceans","Continents & countries","Important places in news"]]]},
+{"n":"CSAT / Aptitude (PCS)","s":"Prelims","c":[
+["Comprehension & Reasoning","H",10,2024,40,["Passage-based questions","Logical reasoning","Series & analogies","Blood relations & directions"]],
+["Numeracy & Data Interpretation","H",10,2024,40,["Arithmetic basics","Percentage, ratio & averages","Data interpretation","Basic maths & algebra"]],
+["Decision Making & Mental Ability","M",6,2022,20,["Situation-based questions","General mental ability","Interpersonal & communication skills"]]]},
+{"n":"Social Justice (PCS)","s":"Mains","c":[
+["Welfare Schemes & Vulnerable Sections","H",8,2024,40,["SC/ST/OBC & minorities","Women & child welfare","PwD & elderly schemes","UP state welfare schemes"]],
+["Health, Education & Social Issues","M",7,2023,35,["Health policy & schemes","NEP 2020 & education","Poverty & unemployment","Social issues: caste, gender, population"]],
+["Governance & Accountability","M",6,2023,25,["E-governance","RTI & citizen's charter","Role of NGOs & SHGs","Good governance"]]]},
+{"n":"Essay (PCS)","s":"Mains","c":[
+["Essay Writing Skills","H",10,2024,40,["Structure & flow","Use of data & examples","Language & word limit","Daily writing practice"]],
+["Common Essay Themes","H",10,2024,60,["Social & economic issues","UP & regional development","Governance & polity","Science, environment & values","Literature, culture & philosophy"]]]}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const K='preptracker.v1';
+let S={done:{},rev:{},notes:{},links:{},custom:{},log:{},ca:{},caCustom:{},exam:'UPSC',tab:'syl',theme:'',hi:false,un:false,q:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const OPEN=new Set(),save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pc=(a,b)=>b?Math.round(a*100/b):0,today=()=>new Date().toLocaleDateString('en-CA');
+const PN={H:'High',M:'Medium',L:'Low'};
+
+const STEPS=[['Basic concept','b',1],['Standard book/source','b',1],['Detailed notes','b',1],['Prelims facts revised','p',1],['PYQs solved','p',2],['MCQ practice','p',1],['Mains analytical understanding','m',2],['Answer writing practised','m',2],['Current affairs linked','b',1],['1st revision','b',1],['2nd revision','b',1],['Final revision','b',1]];
+const getSt=id=>(S.st&&S.st[id])||Array(12).fill(S.done[id]?1:0);
+const wpct=(id,f)=>{const s=getSt(id);let a=0,b=0;STEPS.forEach((x,i)=>{if(f(x)){b+=x[2];a+=s[i]?x[2]:0}});return a*100/b};
+const tp=id=>Math.round(wpct(id,()=>1)),tpD=(id,d)=>wpct(id,x=>x[1]=='b'||x[1]==d.toLowerCase()[0]);
+const IV=()=>(S.iv&&S.iv.length?S.iv:[1,3,7,15,30]);
+const addD=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+function schedRev(id,i){if(i!=0)return;S.rv=S.rv||{};if(!S.rv[id])S.rv[id]={d:today(),x:[]}}
+function setStep(id,i,v){const s=getSt(id).slice();s[i]=v?1:0;(S.st=S.st||{})[id]=s;if(s.every(x=>x))S.done[id]=1;else delete S.done[id];const k=today();S.log[k]=Math.max(0,(S.log[k]||0)+(v?1:-1));if(v)schedRev(id,i);save();render()}
+function stepsUI(id){const s=getSt(id);return`<div class='steps'>${STEPS.map((x,i)=>`<label><input type='checkbox' data-s='${id}' data-i='${i}' ${s[i]?'checked':''}> ${x[0]} <span class='tag'>${x[1]=='p'?'P':x[1]=='m'?'M':'P+M'}</span></label>`).join('')}</div><div class='meta'>Topic ${tp(id)}% complete (weighted)</div>`}
+function revList(){const nm={},L=[];tree().forEach(s=>s.ch.forEach(c=>c.t.forEach(t=>nm[t.id]={n:t.n,p:c.p})));Object.entries(S.rv||{}).forEach(([id,r])=>{if(nm[id]){let base=r.d;IV().forEach((dy,k)=>{const prev=k?IV()[k-1]:0,due=addD(base,dy-prev),dn=r.x&&r.x[k];L.push({id,k,day:dy,n:nm[id].n,p:nm[id].p,date:due,done:!!dn});base=dn?(typeof dn=='string'?dn:due):due})}});const o={H:0,M:1,L:2};return L.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:o[a.p]-o[b.p])}
+function revCard(){const t0=today(),p=revList().filter(x=>!x.done),ov=p.filter(x=>x.date<t0).length,td=p.filter(x=>x.date==t0).length;return`<div class='card'><div class='row'><span class='sp'>🔁 Revision: overdue <b style='color:var(--H)'>${ov}</b> · aaj <b>${td}</b></span><button class='ib' data-tab='rev'>Dekho</button></div></div>`}
+function subs(){const b=D[S.exam].map((s,si)=>({s,k:S.exam+'.'+si})),u=(S.cs||[]).filter(x=>x.ex==S.exam).map(x=>({s:{n:x.n,s:'Mains',o:1,cu:1,id:x.id,c:x.c},k:'cs.'+x.id}));return b.concat(u).filter(x=>!x.s.o||x.s.n==S.opt)}
+function tree(){return subs().map(({s,k:sk})=>({n:s.n,s:s.s,o:s.o,cu:s.cu,id:s.id,ch:s.c.map((c,ci)=>{const k=`${sk}.${ci}`;
+ const t=c[5].map((n,i)=>({id:`${k}.${i}`,n})).concat((S.custom[k]||[]).map(x=>({id:x.id,n:x.n,cu:1})));
+ return{k,n:c[0],p:c[1],f:c[2],l:c[3],w:c[4],t,sn:s.n}})}))}
+function stats(T){let ws=0,tot=0,dn=0,H=0,HD=0,st={Prelims:[0,0],Mains:[0,0]};const subs=[],next=[];
+ T.forEach(s=>{let a=0,b=0;s.ch.forEach(c=>c.t.forEach(t=>{const d=!!S.done[t.id];b++;a+=tp(t.id)/100;tot++;dn+=d;ws+=tp(t.id);
+  if(c.p=='H'){H++;HD+=d;if(!d)next.push({t,c,s})}
+  ['Prelims','Mains'].forEach(x=>{if(s.s=='Both'||s.s==x){st[x][1]+=100;st[x][0]+=tpD(t.id,x)}})}));subs.push({n:s.n,a,b})});
+ next.sort((x,y)=>y.c.w-x.c.w);return{ws,tot,dn,H,HD,st,subs,next:next.slice(0,5)}}
+function cm(){const o=[],d=new Date();for(let i=0;i<6;i++){const x=new Date(d.getFullYear(),d.getMonth()-i,1);
+ o.push([x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),x.toLocaleString('en',{month:'long',year:'numeric'})])}return o}
+function caItems(){const r=[];cm().forEach(([ym,l])=>{D.cats.forEach(c=>r.push('ca.'+ym+'.'+c));(S.caCustom[ym]||[]).forEach(x=>r.push(x.id))});return r}
+
+function render(){
+ const T=tree(),st=stats(T);
+ document.documentElement.dataset.theme=S.theme;
+ document.querySelectorAll('#exseg button').forEach(b=>b.classList.toggle('on',b.dataset.ex==S.exam));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==S.tab));
+ const p=Math.round(st.ws/(st.tot||1));$('#hb').style.width=p+'%';$('#hp').textContent=p+'%';
+ $('#main').innerHTML=S.tab=='syl'?vSyl(T):S.tab=='ca'?vCA():S.tab=='dash'?vDash(st):S.tab=='rev'?vRev():vMore();
+ document.querySelectorAll('input[data-ind]').forEach(i=>i.indeterminate=i.dataset.ind=='1');
+}
+function vSyl(T){
+ const q=S.q.toLowerCase(),force=!!q||S.hi||S.un;
+ let h=(S.ob?'':`<div class="card"><b>👋 Shuruaat</b><div class="note">Profile bharo, to personalised roadmap milega.</div><button class="btn" style="margin-top:8px" data-tab="more">Profile set karo</button></div>`)+optBox()+`<div style="margin-top:10px"><input type="search" id="q" placeholder="🔍 Topic search…" value="${e(S.q)}"></div>
+ <div class="chips"><button class="chip ${S.hi?'on':''}" data-a="hi">🔴 Sirf High priority</button><button class="chip ${S.un?'on':''}" data-a="un">☐ Sirf unchecked</button></div>
+ <div class="note">⚠️ Checkbox sirf "Basic concept" ka hai; baaki 11 steps ⋯ se tick karo. Priority/PYQ data indicative hai — official papers se verify karke upar ke JSON data mein edit karo.</div>`;
+ T.forEach((s,si)=>{let a=0,b=0;s.ch.forEach(c=>c.t.forEach(t=>{b++;a+=tp(t.id)/100}));
+  let body='';
+  s.ch.forEach(c=>{if(S.hi&&c.p!='H')return;
+   const ts=c.t.filter(t=>(!S.un||!S.done[t.id])&&(!q||t.n.toLowerCase().includes(q)||c.n.toLowerCase().includes(q)));
+   if(!ts.length&&(S.un||q))return;
+   const dn=c.t.filter(t=>getSt(t.id)[0]).length,ind=dn>0&&dn<c.t.length?1:0,ck=c.t.length&&dn==c.t.length;
+   body+=`<details data-o="${c.k}" ${(force||OPEN.has(c.k))?'open':''}><summary><input type="checkbox" data-c="${c.k}" data-ind="${ind}" ${ck?'checked':''}>
+   <span class="nm">${e(c.n)}<div class="meta">${c.f?`${c.f}× asked · last ${c.l} · ${c.w}% weight · `:''}${dn}/${c.t.length} concept</div></span><span class="badge b${c.p}">${PN[c.p]}</span></summary>`;
+   ts.forEach(t=>{const d=!!S.done[t.id],r=getSt(t.id).slice(9).filter(x=>x).length,o=OPEN.has('t'+t.id);
+    body+=`<div class="top ${d?'d':''}"><input type="checkbox" data-t="${t.id}" ${getSt(t.id)[0]?'checked':''}><span class="t">${e(t.n)}</span>${r?`<span class="tag">R${r}</span>`:''}<button class="ib" data-a="pan" data-id="${t.id}">${S.notes[t.id]||S.links[t.id]?'📝':'⋯'}</button></div>`;
+    if(o)body+=`<div class="pan">${stepsUI(t.id)}<div class="chips">${t.cu?`<button class="chip" data-a="del" data-id="${t.id}" data-k="${c.k}">🗑 Delete</button>`:''}</div>
+    <textarea rows="2" placeholder="Notes…" data-nt="${t.id}">${e(S.notes[t.id]||'')}</textarea><input type="text" style="margin-top:6px" placeholder="Resource link…" data-ln="${t.id}" value="${e(S.links[t.id]||'')}">${S.links[t.id]?`<div class="note"><a href="${e(S.links[t.id])}" target="_blank" rel="noopener">Open link ↗</a></div>`:''}</div>`});
+   body+=`<div class="add"><input type="text" placeholder="+ Apna topic add karo"><button data-a="add" data-k="${c.k}">Add</button></div></details>`});
+  if(!body&&force)return;
+  h+=`<details data-o="s${si}" ${(force||OPEN.has('s'+si))?'open':''}><summary><span class="nm">${e(s.n)}<div class="meta">${s.s} · ${a.toFixed(1)}/${b} topics</div><div class="bar" style="margin-top:5px"><i style="width:${pc(a,b)}%"></i></div></span><b>${pc(a,b)}%</b></summary>${body}${s.cu?`<div class="add"><input type="text" placeholder="+ Naya chapter add karo"><button data-a="addch" data-id="${s.id}">Add</button></div><div class="add" style="padding-top:0;border:0"><button class="ib" data-a="delopt" data-id="${s.id}">🗑 Ye optional delete karo</button></div>`:''}</details>`});
+ return h}
+function optBox(){if(S.exam!='UPSC')return'';
+ const all=[...D.UPSC.filter(s=>s.o).map(s=>s.n),...(S.cs||[]).filter(x=>x.ex=='UPSC').map(x=>x.n)];
+ return`<div class="card"><b>🎓 Mera Optional</b><div class="note">Har student ka optional alag hota hai, isliye sirf wahi dikhega aur percentage mein judega jo tum chuno.</div>
+<select id="opt" style="width:100%;margin:8px 0;padding:8px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)"><option value="">— Optional abhi select nahi —</option>${all.map(n=>`<option ${n==S.opt?'selected':''} value="${e(n)}">${e(n)}</option>`).join('')}</select>
+<div class="note">Tumhara optional list mein nahi hai? Naam likhkar add karo, phir apne chapters/topics khud bharo:</div>
+<div class="add" style="padding:6px 0 0;border:0"><input type="text" id="newopt" placeholder="Jaise: Sociology, Hindi Literature"><button data-a="addopt">Add</button></div></div>`}
+function vCA(){const ids=caItems(),dn=ids.filter(i=>S.ca[i]).length;
+ let h=`<div class="card"><div class="row"><b class="sp">Current Affairs progress</b><b>${pc(dn,ids.length)}%</b></div><div class="bar" style="margin-top:6px"><i style="width:${pc(dn,ids.length)}%"></i></div><div class="meta">${dn}/${ids.length} done</div></div>`;
+ cm().forEach(([ym,l],i)=>{const its=D.cats.map(c=>({id:'ca.'+ym+'.'+c,n:c})).concat((S.caCustom[ym]||[]).map(x=>({id:x.id,n:x.n,cu:1})));
+  const d=its.filter(x=>S.ca[x.id]).length;
+  h+=`<details data-o="m${ym}" ${(i==0||OPEN.has('m'+ym))?'open':''}><summary><span class="nm">${l}<div class="meta">${d}/${its.length}</div></span><b>${pc(d,its.length)}%</b></summary>`;
+  its.forEach(x=>h+=`<div class="top ${S.ca[x.id]?'d':''}"><input type="checkbox" data-ca="${x.id}" ${S.ca[x.id]?'checked':''}><span class="t">${e(x.n)}</span>${x.cu?`<button class="ib" data-a="cdel" data-id="${x.id}" data-k="${ym}">🗑</button>`:''}</div>`);
+  h+=`<div class="add"><input type="text" placeholder="+ Custom topic"><button data-a="cadd" data-k="${ym}">Add</button></div></details>`});return h}
+function vDash(st){const p=Math.round(st.ws/(st.tot||1)),C=2*Math.PI*52;
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[d.toLocaleDateString('en-CA'),d.toLocaleString('en',{weekday:'short'})]});
+ const vals=days.map(d=>S.log[d[0]]||0),mx=Math.max(1,...vals);
+ let streak=0,d=new Date();if(!S.log[d.toLocaleDateString('en-CA')])d.setDate(d.getDate()-1);
+ while(S.log[d.toLocaleDateString('en-CA')]>0){streak++;d.setDate(d.getDate()-1)}
+ return`<div class="card" style="text-align:center;margin-top:12px"><svg width="140" height="140" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ac)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="var(--tx)">${p}%</text></svg>
+ <div class="meta">${S.exam} overall</div><div class="row" style="justify-content:center;gap:18px;margin-top:6px"><span>✅ <b>${st.dn}</b> done</span><span>⏳ <b>${st.tot-st.dn}</b> baaki</span><span>📚 <b>${st.tot}</b> total</span></div></div>
+ <div class="g2"><div class="card"><div class="meta">High priority baaki</div><div class="big" style="color:var(--H)">${st.H-st.HD}</div><div class="meta">${st.HD}/${st.H} done</div></div><div class="card"><div class="meta">🔥 Study streak</div><div class="big">${streak}</div><div class="meta">din</div></div></div>
+ ${revCard()}<div class="card"><b>Prelims / Mains readiness (weighted)</b>${['Prelims','Mains'].map(x=>`<div class="sb"><div class="row"><span class="sp">${x}</span>${pc(...st.st[x])}%</div><div class="bar"><i style="width:${pc(...st.st[x])}%"></i></div></div>`).join('')}</div>
+ <div class="card"><b>Subject-wise</b>${st.subs.map(s=>`<div class="sb"><div class="row"><span class="sp">${e(s.n)}</span>${pc(s.a,s.b)}% <span class="meta">(${s.a.toFixed(1)}/${s.b})</span></div><div class="bar"><i style="width:${pc(s.a,s.b)}%"></i></div></div>`).join('')}</div>
+ <div class="card"><b>Is hafte ki progress</b><div class="wk" style="margin-top:8px">${days.map((x,i)=>`<div><i style="height:${vals[i]*70/mx}px"></i>${vals[i]}<br>${x[1]}</div>`).join('')}</div></div>
+ <div class="card"><b>🎯 Next up (High priority)</b>${st.next.length?st.next.map(n=>`<div class="top" style="padding-left:0"><span class="t">${e(n.t.n)}<div class="meta">${e(n.c.n)} · ${n.c.w}% weight</div></span><span class="badge bH">High</span></div>`).join(''):'<div class="meta">Sab High priority topics complete 🎉</div>'}</div>`}
+function vRev(){const L=revList(),t0=today(),pend=L.filter(x=>!x.done),ov=pend.filter(x=>x.date<t0),td=pend.filter(x=>x.date==t0),up=pend.filter(x=>x.date>t0&&x.date<=addD(t0,7)),due=L.filter(x=>x.date<=t0),rate=pc(due.filter(x=>x.done).length,due.length);
+ const sec=(t,a)=>`<details open><summary><span class='nm'>${t}</span><b>${a.length}</b></summary>${a.length?a.map(x=>`<div class='top' style='padding-left:12px'><span class='t'>${e(x.n)}<div class='meta'>Day ${x.day} revision · ${x.date}</div></span><span class='badge b${x.p}'>${PN[x.p]}</span><button class='ib' data-a='rdone' data-id='${x.id}' data-k='${x.k}'>✓ Done</button></div>`).join(''):`<div class='top' style='padding-left:12px'><span class='meta'>Kuch nahi 🎉</span></div>`}</details>`;
+ return`<div class='card' style='margin-top:12px'><b>🔁 Revision Scheduler</b><div class='note'>Topic ka "Basic concept" step tick karte hi uske revision schedule ho jaate hain. Same din ke andar High priority pehle.</div><div class='row' style='margin-top:6px'><span class='sp'>Completion rate</span><b>${rate}%</b></div><div class='note' style='margin-top:8px'>Intervals (din), comma se alag:</div><div class='add' style='padding:4px 0 0;border:0'><input type='text' id='iv' value='${IV().join(',')}'><button data-a='saveiv'>Save</button></div></div>`+sec('⚠️ Overdue',ov)+sec('📅 Aaj',td)+sec('⏭ Agle 7 din',up)}
+function profBox(){const P=S.pf||{},o=(k,a,d)=>`<select class='sel' data-p='${k}'>${a.map(v=>`<option ${(P[k]||d)==v?'selected':''}>${v}</option>`).join('')}</select>`;
+ return`<div class='card' style='margin-top:12px'><b>👤 Mera Profile</b><div class='note'>Isse roadmap banta hai. (Language abhi sirf save hoti hai, UI Hinglish hi hai.)</div><div class='g2' style='margin-top:8px'><div>Attempt${o('at',['First attempt','Repeat attempt'],'First attempt')}</div><div>Level${o('lv',['Beginner','Intermediate','Advanced'],'Beginner')}</div><div>Target year${o('yr',['2027','2028','2029'],'2027')}</div><div>Daily hours${o('hr',['2','4','6','8','10'],'6')}</div><div>Prelims date (apni)<input type='date' class='sel' data-p='dt' value='${P.dt||''}'></div><div>Language${o('lg',['English','Hindi','Bilingual'],'Bilingual')}</div></div></div>`+roadmap()}
+function roadmap(){const P=S.pf||{},yr=+(P.yr||2027),hr=+(P.hr||6),hpt={Beginner:1.5,Intermediate:1,Advanced:.7}[P.lv||'Beginner'],T=tree(),st=stats(T),rem=Math.ceil(st.tot-st.ws/100),days=Math.max(1,Math.ceil(((P.dt?new Date(P.dt+'T00:00:00'):new Date(yr,4,25))-new Date())/864e5)),per=Math.ceil(rem/(days*.8)),need=rem*hpt/days,r={H:0,M:0,L:0};
+ T.forEach(s=>s.ch.forEach(c=>c.t.forEach(t=>{if(!S.done[t.id])r[c.p]++})));const dd=n=>Math.round(days*.8*n/(rem||1));
+ return`<div class='card'><b>🗺️ Mera Roadmap (${S.exam})</b><div class='note'>Target: ${P.dt||'May '+yr+' (approx)'} — official notification dekhkar upar "Prelims date" daalo. Estimate: ${hpt} ghanta/topic.</div><div class='g2' style='margin-top:8px'><div><div class='meta'>Din bache</div><div class='big'>${days}</div></div><div><div class='meta'>Aaj ka target</div><div class='big'>${per}</div><div class='meta'>topics/din</div></div></div><div class='sb'>⏱ Zaroorat ~${need.toFixed(1)} ghante/din, tumhare ${hr} ghante: <b>${need<=hr?'✅ Feasible':'⚠️ Time kam hai, hours badhao ya High priority pe focus karo'}</b></div><b>Phases (baaki topics)</b><div class='sb'>1️⃣ High priority: ${r.H} topics · ~${dd(r.H)} din<br>2️⃣ Medium: ${r.M} topics · ~${dd(r.M)} din<br>3️⃣ Low: ${r.L} topics · ~${dd(r.L)} din<br>+ ~20% din revision buffer</div></div>`}
+function vMore(){return profBox()+`<div class="card"><b>Export / Import progress</b><div class="note">Export dabao, text copy karke save kar lo. Import ke liye paste karke Import dabao.</div>
+ <textarea id="io" rows="6" style="margin:8px 0"></textarea><div class="row"><button class="btn" data-a="exp">Export</button><button class="btn" data-a="imp">Import</button><button class="chip" data-a="reset">Reset all</button></div><div class="note" id="msg"></div></div>
+ <div class="card note">Progress sirf is browser mein save hoti hai. Syllabus aur PYQ data page ke andar JSON block mein hai — wahan edit/extend kar sakte ho.</div>`}
+
+document.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.o;if(k)ev.target.open?OPEN.add(k):OPEN.delete(k)},true);
+document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
+ if(d.t!==undefined)mark(d.t,t.checked);
+ else if(d.c){const ch=tree().flatMap(s=>s.ch).find(c=>c.k==d.c);ch.t.forEach(x=>{if(!!getSt(x.id)[0]!=t.checked)mark(x.id,t.checked,1)});save();render()}
+ else if(d.ca!==undefined){S.ca[d.ca]=t.checked;save();render()}
+ else if(t.id=='opt'){S.opt=t.value;save();render()}
+ else if(d.s!==undefined){setStep(d.s,+d.i,t.checked)}
+ else if(d.p){(S.pf=S.pf||{})[d.p]=t.value;S.ob=1;save();render()}
+ else if(d.nt){S.notes[d.nt]=t.value;save()}
+ else if(d.ln){S.links[d.ln]=t.value.trim();save();render()}});
+function mark(id,v,q){const s0=getSt(id).slice();s0[0]=v?1:0;(S.st=S.st||{})[id]=s0;if(s0.every(x=>x))S.done[id]=1;else delete S.done[id];if(v)schedRev(id,0);const k=today();S.log[k]=Math.max(0,(S.log[k]||0)+(v?1:-1));if(!q){save();render()}}
+document.addEventListener('input',ev=>{if(ev.target.id=='q'){S.q=ev.target.value;const p=ev.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ex){S.exam=d.ex;S.q='';save();return render()}
+ if(d.tab){S.tab=d.tab;save();scrollTo(0,0);return render()}
+ if(b.id=='th'){S.theme=document.documentElement.dataset.theme=='dark'||(!S.theme&&matchMedia('(prefers-color-scheme:dark)').matches)?'light':'dark';save();return render()}
+ const a=d.a;if(!a)return;
+ if(a=='hi'||a=='un'){S[a]=!S[a];save()}
+ else if(a=='pan'){const k='t'+d.id;OPEN.has(k)?OPEN.delete(k):OPEN.add(k)}
+ else if(a=='rev'){S.rev[d.id]=(S.rev[d.id]||0)==+d.n?+d.n-1:+d.n;save()}
+ else if(a=='add'||a=='cadd'){const i=b.previousElementSibling,v=i.value.trim();if(!v)return;const id='x'+Date.now();
+  if(a=='add'){(S.custom[d.k]=S.custom[d.k]||[]).push({id:d.k+'.'+id,n:v});OPEN.add(d.k)}else{(S.caCustom[d.k]=S.caCustom[d.k]||[]).push({id:'ca.'+d.k+'.'+id,n:v});OPEN.add('m'+d.k)}save()}
+ else if(a=='rdone'){S.rv[d.id].x[+d.k]=today();save()}
+ else if(a=='saveiv'){const v=$('#iv').value.split(',').map(x=>parseInt(x)).filter(x=>x>0);if(v.length){S.iv=v;save()}}
+ else if(a=='addopt'){const v=$('#newopt').value.trim();if(!v)return;(S.cs=S.cs||[]).push({id:'o'+Date.now(),ex:'UPSC',n:v,c:[]});S.opt=v;save()}
+ else if(a=='addch'){const v=b.previousElementSibling.value.trim();if(!v)return;S.cs.find(y=>y.id==d.id).c.push([v,'M',0,0,0,[]]);save()}
+ else if(a=='delopt'){if(!confirm('Ye optional aur iska saara data delete hoga. Pakka?'))return;S.cs=S.cs.filter(y=>y.id!=d.id);if(!S.cs.some(y=>y.n==S.opt)&&!D.UPSC.some(s=>s.o&&s.n==S.opt))S.opt='';save()}
+ else if(a=='del'){S.custom[d.k]=S.custom[d.k].filter(x=>x.id!=d.id);delete S.done[d.id];OPEN.delete('t'+d.id);save()}
+ else if(a=='cdel'){S.caCustom[d.k]=S.caCustom[d.k].filter(x=>x.id!=d.id);delete S.ca[d.id];save()}
+ else if(a=='exp'){const t=$('#io');t.value=JSON.stringify(S);t.select();try{navigator.clipboard.writeText(t.value);$('#msg').textContent='Copy ho gaya ✅'}catch(x){$('#msg').textContent='Text select hai, copy kar lo.'}return}
+ else if(a=='imp'){try{const o=JSON.parse($('#io').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;const ok=['done','rev','notes','links','custom','log','ca','caCustom','exam','tab','theme','hi','un','q','opt','cs','st','rv','iv','pf','ob'],n={};ok.forEach(k=>{if(k in o)n[k]=o[k]});if(n.exam&&!D[n.exam])delete n.exam;if(n.iv&&!(Array.isArray(n.iv)&&n.iv.every(x=>Number.isInteger(x)&&x>0&&x<400)))delete n.iv;if(n.st&&typeof n.st=='object')for(const k in n.st)if(!Array.isArray(n.st[k])||n.st[k].length!=12)delete n.st[k];['done','notes','links','custom','log','ca','caCustom','st','rv','pf'].forEach(k=>{if(k in n&&(!n[k]||typeof n[k]!=='object'||Array.isArray(n[k])))delete n[k]});Object.assign(S,n);save();$('#msg').textContent='Import ho gaya ✅'}catch(x){$('#msg').textContent='Galat JSON ❌';return}}
+ else if(a=='reset'){if(!confirm('Saari progress delete ho jayegi. Pakka?'))return;const t=S.theme;S={done:{},rev:{},notes:{},links:{},custom:{},log:{},ca:{},caCustom:{},exam:'UPSC',tab:'more',theme:t,hi:false,un:false,q:''};save()}
+ render()});
+render();
+</script>
+</body>
+</html>
