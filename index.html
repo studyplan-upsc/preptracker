@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PrepTracker – UPSC + UPPSC Checklist</title>
+<title>Syllabus Sarthi – UPSC + UPPSC Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--bd:#e5e7eb;--ac:#4f46e5;--H:#dc2626;--M:#ea8a0c;--L:#16a34a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1117;--card:#1a1d27;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#2a2f3d;--ac:#818cf8}}
@@ -15,6 +17,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-i
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 .row{display:flex;align-items:center;gap:8px}.sp{flex:1}
 h1{font-size:18px;margin:0}
+.brand{font-family:"Baloo 2","Poppins",system-ui,sans-serif;font-weight:800;font-size:24px;line-height:1;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.brand .b1{color:var(--tx)}
+.brand .b2{background:linear-gradient(90deg,#f59e0b,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
 .seg button{border:0;background:none;color:var(--tx);padding:7px 14px;font-weight:600}
 .seg button.on{background:var(--ac);color:#fff}
@@ -52,7 +57,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);padding:9px 0;font-si
 <body>
 <div class="wrap">
 <header>
-<div class="row"><h1>📚 PrepTracker</h1><span class="sp"></span>
+<div class="row"><h1 class="brand"><span aria-hidden="true">📚</span><span><span class="b1">Syllabus</span> <span class="b2">Sarthi</span></span></h1><span class="sp"></span>
 <div class="seg" id="exseg"><button data-ex="UPSC">UPSC</button><button data-ex="UPPSC">UPPSC</button></div>
 <button class="ib" id="th" aria-label="Dark mode" title="Dark mode">🌓</button></div>
 <div class="row" style="margin-top:8px"><div class="bar sp"><i id="hb"></i></div><b id="hp">0%</b></div>
